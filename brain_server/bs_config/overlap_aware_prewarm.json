@@ -1,0 +1,16 @@
+{
+    "enable_mock_recommend": false,
+    "enable_mock_predict": false,
+    "enable_buy_instance": true,
+    "enable_resource_monitor": false,
+    "moo_solver": "two_tier_udao",
+    "allow_vm_types": ["ecs.r8i.large", "ecs.c8i.large", "ecs.g8i.large"],
+    "stage_runtime_check": true,
+    "enable_shared_pool_prepare": true,
+    "enable_cold_start_aware": true,
+    "logs_dir": "../logs",
+    "run_data_dir": "../run_data/hero_overlap_aware_prewarm",
+    "enable_async_recommend": true,
+    "model_dir": "./predict_model/models",
+    "executor_mode": "release"
+}

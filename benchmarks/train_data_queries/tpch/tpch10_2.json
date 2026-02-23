@@ -1,0 +1,130 @@
+{
+  "queries": [
+    {
+      "sql": "select\r\n\ts_acctbal,\r\n\ts_name,\r\n\tn_name,\r\n\tp_partkey,\r\n\tp_mfgr,\r\n\ts_address,\r\n\ts_phone,\r\n\ts_comment\r\nfrom\r\n\tpart,\r\n\tsupplier,\r\n\tpartsupp,\r\n\tnation,\r\n\tregion\r\nwhere\r\n\tp_partkey = ps_partkey\r\n\tand s_suppkey = ps_suppkey\r\n\tand p_size = 27\r\n\tand p_type like '%NICKEL'\r\n\tand s_nationkey = n_nationkey\r\n\tand n_regionkey = r_regionkey\r\n\tand r_name = 'AFRICA'\r\n\tand ps_supplycost = (\r\n\t\tselect\r\n\t\t\tmin(ps_supplycost)\r\n\t\tfrom\r\n\t\t\tpartsupp,\r\n\t\t\tsupplier,\r\n\t\t\tnation,\r\n\t\t\tregion\r\n\t\twhere\r\n\t\t\tp_partkey = ps_partkey\r\n\t\t\tand s_suppkey = ps_suppkey\r\n\t\t\tand s_nationkey = n_nationkey\r\n\t\t\tand n_regionkey = r_regionkey\r\n\t\t\tand r_name = 'AFRICA'\r\n\t)\r\norder by\r\n\ts_acctbal desc,\r\n\tn_name,\r\n\ts_name,\r\n\tp_partkey\r\nLIMIT 100;",
+      "random_seed": 2288183059,
+      "id": 1,
+      "query_id": 2
+    },
+    {
+      "sql": "select\r\n\ts_name,\r\n\ts_address\r\nfrom\r\n\tsupplier,\r\n\tnation\r\nwhere\r\n\ts_suppkey in (\r\n\t\tselect\r\n\t\t\tps_suppkey\r\n\t\tfrom\r\n\t\t\tpartsupp\r\n\t\twhere\r\n\t\t\tps_partkey in (\r\n\t\t\t\tselect\r\n\t\t\t\t\tp_partkey\r\n\t\t\t\tfrom\r\n\t\t\t\t\tpart\r\n\t\t\t\twhere\r\n\t\t\t\t\tp_name like 'burlywood%'\r\n\t\t\t)\r\n\t\t\tand ps_availqty > (\r\n\t\t\t\tselect\r\n\t\t\t\t\t0.5 * sum(l_quantity)\r\n\t\t\t\tfrom\r\n\t\t\t\t\tlineitem\r\n\t\t\t\twhere\r\n\t\t\t\t\tl_partkey = ps_partkey\r\n\t\t\t\t\tand l_suppkey = ps_suppkey\r\n\t\t\t\t\tand l_shipdate >= date '1997-01-01'\r\n\t\t\t\t\tand l_shipdate < date '1997-01-01' + interval '1' year\r\n\t\t\t)\r\n\t)\r\n\tand s_nationkey = n_nationkey\r\n\tand n_name = 'INDIA'\r\norder by\r\n\ts_name\r\n;",
+      "random_seed": 2288183059,
+      "id": 2,
+      "query_id": 20
+    },
+    {
+      "sql": "select\r\n\to_orderpriority,\r\n\tcount(*) as order_count\r\nfrom\r\n\torders\r\nwhere\r\n\to_orderdate >= date '1993-03-01'\r\n\tand o_orderdate < date '1993-03-01' + interval '3' month\r\n\tand exists (\r\n\t\tselect\r\n\t\t\t*\r\n\t\tfrom\r\n\t\t\tlineitem\r\n\t\twhere\r\n\t\t\tl_orderkey = o_orderkey\r\n\t\t\tand l_commitdate < l_receiptdate\r\n\t)\r\ngroup by\r\n\to_orderpriority\r\norder by\r\n\to_orderpriority\r\n;",
+      "random_seed": 2288183059,
+      "id": 3,
+      "query_id": 4
+    },
+    {
+      "sql": "select\r\n\to_year,\r\n\tsum(case\r\n\t\twhen nation = 'VIETNAM' then volume\r\n\t\telse 0\r\n\tend) / sum(volume) as mkt_share\r\nfrom\r\n\t(\r\n\t\tselect\r\n\t\t\textract(year from o_orderdate) as o_year,\r\n\t\t\tl_extendedprice * (1 - l_discount) as volume,\r\n\t\t\tn2.n_name as nation\r\n\t\tfrom\r\n\t\t\tpart,\r\n\t\t\tsupplier,\r\n\t\t\tlineitem,\r\n\t\t\torders,\r\n\t\t\tcustomer,\r\n\t\t\tnation n1,\r\n\t\t\tnation n2,\r\n\t\t\tregion\r\n\t\twhere\r\n\t\t\tp_partkey = l_partkey\r\n\t\t\tand s_suppkey = l_suppkey\r\n\t\t\tand l_orderkey = o_orderkey\r\n\t\t\tand o_custkey = c_custkey\r\n\t\t\tand c_nationkey = n1.n_nationkey\r\n\t\t\tand n1.n_regionkey = r_regionkey\r\n\t\t\tand r_name = 'ASIA'\r\n\t\t\tand s_nationkey = n2.n_nationkey\r\n\t\t\tand o_orderdate between date '1995-01-01' and date '1996-12-31'\r\n\t\t\tand p_type = 'PROMO ANODIZED STEEL'\r\n\t) as all_nations\r\ngroup by\r\n\to_year\r\norder by\r\n\to_year\r\n;",
+      "random_seed": 2288183059,
+      "id": 4,
+      "query_id": 8
+    },
+    {
+      "sql": "select\r\n\tcntrycode,\r\n\tcount(*) as numcust,\r\n\tsum(c_acctbal) as totacctbal\r\nfrom\r\n\t(\r\n\t\tselect\r\n\t\t\tsubstring(c_phone from 1 for 2) as cntrycode,\r\n\t\t\tc_acctbal\r\n\t\tfrom\r\n\t\t\tcustomer\r\n\t\twhere\r\n\t\t\tsubstring(c_phone from 1 for 2) in\r\n\t\t\t\t('18', '28', '33', '16', '15', '24', '12')\r\n\t\t\tand c_acctbal > (\r\n\t\t\t\tselect\r\n\t\t\t\t\tavg(c_acctbal)\r\n\t\t\t\tfrom\r\n\t\t\t\t\tcustomer\r\n\t\t\t\twhere\r\n\t\t\t\t\tc_acctbal > 0.00\r\n\t\t\t\t\tand substring(c_phone from 1 for 2) in\r\n\t\t\t\t\t\t('18', '28', '33', '16', '15', '24', '12')\r\n\t\t\t)\r\n\t\t\tand not exists (\r\n\t\t\t\tselect\r\n\t\t\t\t\t*\r\n\t\t\t\tfrom\r\n\t\t\t\t\torders\r\n\t\t\t\twhere\r\n\t\t\t\t\to_custkey = c_custkey\r\n\t\t\t)\r\n\t) as custsale\r\ngroup by\r\n\tcntrycode\r\norder by\r\n\tcntrycode\r\n;",
+      "random_seed": 2288183059,
+      "id": 5,
+      "query_id": 22
+    },
+    {
+      "sql": "select\r\n\tp_brand,\r\n\tp_type,\r\n\tp_size,\r\n\tcount(distinct ps_suppkey) as supplier_cnt\r\nfrom\r\n\tpartsupp,\r\n\tpart\r\nwhere\r\n\tp_partkey = ps_partkey\r\n\tand p_brand <> 'Brand#42'\r\n\tand p_type not like 'LARGE POLISHED%'\r\n\tand p_size in (26, 8, 41, 19, 37, 48, 14, 10)\r\n\tand ps_suppkey not in (\r\n\t\tselect\r\n\t\t\ts_suppkey\r\n\t\tfrom\r\n\t\t\tsupplier\r\n\t\twhere\r\n\t\t\ts_comment like '%Customer%Complaints%'\r\n\t)\r\ngroup by\r\n\tp_brand,\r\n\tp_type,\r\n\tp_size\r\norder by\r\n\tsupplier_cnt desc,\r\n\tp_brand,\r\n\tp_type,\r\n\tp_size\r\n;",
+      "random_seed": 2288183059,
+      "id": 6,
+      "query_id": 16
+    },
+    {
+      "sql": "select\r\n\tl_orderkey,\r\n\tsum(l_extendedprice * (1 - l_discount)) as revenue,\r\n\to_orderdate,\r\n\to_shippriority\r\nfrom\r\n\tcustomer,\r\n\torders,\r\n\tlineitem\r\nwhere\r\n\tc_mktsegment = 'MACHINERY'\r\n\tand c_custkey = o_custkey\r\n\tand l_orderkey = o_orderkey\r\n\tand o_orderdate < date '1995-03-02'\r\n\tand l_shipdate > date '1995-03-02'\r\ngroup by\r\n\tl_orderkey,\r\n\to_orderdate,\r\n\to_shippriority\r\norder by\r\n\trevenue desc,\r\n\to_orderdate\r\nLIMIT 10;",
+      "random_seed": 2288183059,
+      "id": 7,
+      "query_id": 3
+    },
+    {
+      "sql": "select\r\n\tsupp_nation,\r\n\tcust_nation,\r\n\tl_year,\r\n\tsum(volume) as revenue\r\nfrom\r\n\t(\r\n\t\tselect\r\n\t\t\tn1.n_name as supp_nation,\r\n\t\t\tn2.n_name as cust_nation,\r\n\t\t\textract(year from l_shipdate) as l_year,\r\n\t\t\tl_extendedprice * (1 - l_discount) as volume\r\n\t\tfrom\r\n\t\t\tsupplier,\r\n\t\t\tlineitem,\r\n\t\t\torders,\r\n\t\t\tcustomer,\r\n\t\t\tnation n1,\r\n\t\t\tnation n2\r\n\t\twhere\r\n\t\t\ts_suppkey = l_suppkey\r\n\t\t\tand o_orderkey = l_orderkey\r\n\t\t\tand c_custkey = o_custkey\r\n\t\t\tand s_nationkey = n1.n_nationkey\r\n\t\t\tand c_nationkey = n2.n_nationkey\r\n\t\t\tand (\r\n\t\t\t\t(n1.n_name = 'JAPAN' and n2.n_name = 'VIETNAM')\r\n\t\t\t\tor (n1.n_name = 'VIETNAM' and n2.n_name = 'JAPAN')\r\n\t\t\t)\r\n\t\t\tand l_shipdate between date '1995-01-01' and date '1996-12-31'\r\n\t) as shipping\r\ngroup by\r\n\tsupp_nation,\r\n\tcust_nation,\r\n\tl_year\r\norder by\r\n\tsupp_nation,\r\n\tcust_nation,\r\n\tl_year\r\n;",
+      "random_seed": 2288183059,
+      "id": 8,
+      "query_id": 7
+    },
+    {
+      "sql": "select\r\n\tc_count,\r\n\tcount(*) as custdist\r\nfrom\r\n\t(\r\n\t\tselect\r\n\t\t\tc_custkey,\r\n\t\t\tcount(o_orderkey)\r\n\t\tfrom\r\n\t\t\tcustomer left outer join orders on\r\n\t\t\t\tc_custkey = o_custkey\r\n\t\t\t\tand o_comment not like '%unusual%accounts%'\r\n\t\tgroup by\r\n\t\t\tc_custkey\r\n\t) as c_orders (c_custkey, c_count)\r\ngroup by\r\n\tc_count\r\norder by\r\n\tcustdist desc,\r\n\tc_count desc\r\n;",
+      "random_seed": 2288183059,
+      "id": 9,
+      "query_id": 13
+    },
+    {
+      "sql": "select\r\n\tn_name,\r\n\tsum(l_extendedprice * (1 - l_discount)) as revenue\r\nfrom\r\n\tcustomer,\r\n\torders,\r\n\tlineitem,\r\n\tsupplier,\r\n\tnation,\r\n\tregion\r\nwhere\r\n\tc_custkey = o_custkey\r\n\tand l_orderkey = o_orderkey\r\n\tand l_suppkey = s_suppkey\r\n\tand c_nationkey = s_nationkey\r\n\tand s_nationkey = n_nationkey\r\n\tand n_regionkey = r_regionkey\r\n\tand r_name = 'EUROPE'\r\n\tand o_orderdate >= date '1997-01-01'\r\n\tand o_orderdate < date '1997-01-01' + interval '1' year\r\ngroup by\r\n\tn_name\r\norder by\r\n\trevenue desc\r\n;",
+      "random_seed": 2288183059,
+      "id": 10,
+      "query_id": 5
+    },
+    {
+      "sql": "select\r\n\tsum(l_extendedprice) / 7.0 as avg_yearly\r\nfrom\r\n\tlineitem,\r\n\tpart\r\nwhere\r\n\tp_partkey = l_partkey\r\n\tand p_brand = 'Brand#24'\r\n\tand p_container = 'MED PACK'\r\n\tand l_quantity < (\r\n\t\tselect\r\n\t\t\t0.2 * avg(l_quantity)\r\n\t\tfrom\r\n\t\t\tlineitem\r\n\t\twhere\r\n\t\t\tl_partkey = p_partkey\r\n\t)\r\n;",
+      "random_seed": 2288183059,
+      "id": 11,
+      "query_id": 17
+    },
+    {
+      "sql": "select\r\n\tsum(l_extendedprice* (1 - l_discount)) as revenue\r\nfrom\r\n\tlineitem,\r\n\tpart\r\nwhere\r\n\t(\r\n\t\tp_partkey = l_partkey\r\n\t\tand p_brand = 'Brand#31'\r\n\t\tand p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')\r\n\t\tand l_quantity >= 2 and l_quantity <= 2 + 10\r\n\t\tand p_size between 1 and 5\r\n\t\tand l_shipmode in ('AIR', 'AIR REG')\r\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\r\n\t)\r\n\tor\r\n\t(\r\n\t\tp_partkey = l_partkey\r\n\t\tand p_brand = 'Brand#52'\r\n\t\tand p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')\r\n\t\tand l_quantity >= 10 and l_quantity <= 10 + 10\r\n\t\tand p_size between 1 and 10\r\n\t\tand l_shipmode in ('AIR', 'AIR REG')\r\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\r\n\t)\r\n\tor\r\n\t(\r\n\t\tp_partkey = l_partkey\r\n\t\tand p_brand = 'Brand#45'\r\n\t\tand p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')\r\n\t\tand l_quantity >= 25 and l_quantity <= 25 + 10\r\n\t\tand p_size between 1 and 15\r\n\t\tand l_shipmode in ('AIR', 'AIR REG')\r\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\r\n\t)\r\n;",
+      "random_seed": 2288183059,
+      "id": 12,
+      "query_id": 19
+    },
+    {
+      "sql": "select\r\n\tnation,\r\n\to_year,\r\n\tsum(amount) as sum_profit\r\nfrom\r\n\t(\r\n\t\tselect\r\n\t\t\tn_name as nation,\r\n\t\t\textract(year from o_orderdate) as o_year,\r\n\t\t\tl_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount\r\n\t\tfrom\r\n\t\t\tpart,\r\n\t\t\tsupplier,\r\n\t\t\tlineitem,\r\n\t\t\tpartsupp,\r\n\t\t\torders,\r\n\t\t\tnation\r\n\t\twhere\r\n\t\t\ts_suppkey = l_suppkey\r\n\t\t\tand ps_suppkey = l_suppkey\r\n\t\t\tand ps_partkey = l_partkey\r\n\t\t\tand p_partkey = l_partkey\r\n\t\t\tand o_orderkey = l_orderkey\r\n\t\t\tand s_nationkey = n_nationkey\r\n\t\t\tand p_name like '%slate%'\r\n\t) as profit\r\ngroup by\r\n\tnation,\r\n\to_year\r\norder by\r\n\tnation,\r\n\to_year desc\r\n;",
+      "random_seed": 2288183059,
+      "id": 13,
+      "query_id": 9
+    },
+    {
+      "sql": "select\r\n\tc_name,\r\n\tc_custkey,\r\n\to_orderkey,\r\n\to_orderdate,\r\n\to_totalprice,\r\n\tsum(l_quantity)\r\nfrom\r\n\tcustomer,\r\n\torders,\r\n\tlineitem\r\nwhere\r\n\to_orderkey in (\r\n\t\tselect\r\n\t\t\tl_orderkey\r\n\t\tfrom\r\n\t\t\tlineitem\r\n\t\tgroup by\r\n\t\t\tl_orderkey having\r\n\t\t\t\tsum(l_quantity) > 314\r\n\t)\r\n\tand c_custkey = o_custkey\r\n\tand o_orderkey = l_orderkey\r\ngroup by\r\n\tc_name,\r\n\tc_custkey,\r\n\to_orderkey,\r\n\to_orderdate,\r\n\to_totalprice\r\norder by\r\n\to_totalprice desc,\r\n\to_orderdate\r\nLIMIT 100;",
+      "random_seed": 2288183059,
+      "id": 14,
+      "query_id": 18
+    },
+    {
+      "sql": "select\r\n\tl_returnflag,\r\n\tl_linestatus,\r\n\tsum(l_quantity) as sum_qty,\r\n\tsum(l_extendedprice) as sum_base_price,\r\n\tsum(l_extendedprice * (1 - l_discount)) as sum_disc_price,\r\n\tsum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,\r\n\tavg(l_quantity) as avg_qty,\r\n\tavg(l_extendedprice) as avg_price,\r\n\tavg(l_discount) as avg_disc,\r\n\tcount(*) as count_order\r\nfrom\r\n\tlineitem\r\nwhere\r\n\tl_shipdate <= date '1998-12-01' - interval '87' day \r\ngroup by\r\n\tl_returnflag,\r\n\tl_linestatus\r\norder by\r\n\tl_returnflag,\r\n\tl_linestatus\r\n;",
+      "random_seed": 2288183059,
+      "id": 15,
+      "query_id": 1
+    },
+    {
+      "sql": "select\r\n\ts_name,\r\n\tcount(*) as numwait\r\nfrom\r\n\tsupplier,\r\n\tlineitem l1,\r\n\torders,\r\n\tnation\r\nwhere\r\n\ts_suppkey = l1.l_suppkey\r\n\tand o_orderkey = l1.l_orderkey\r\n\tand o_orderstatus = 'F'\r\n\tand l1.l_receiptdate > l1.l_commitdate\r\n\tand exists (\r\n\t\tselect\r\n\t\t\t*\r\n\t\tfrom\r\n\t\t\tlineitem l2\r\n\t\twhere\r\n\t\t\tl2.l_orderkey = l1.l_orderkey\r\n\t\t\tand l2.l_suppkey <> l1.l_suppkey\r\n\t)\r\n\tand not exists (\r\n\t\tselect\r\n\t\t\t*\r\n\t\tfrom\r\n\t\t\tlineitem l3\r\n\t\twhere\r\n\t\t\tl3.l_orderkey = l1.l_orderkey\r\n\t\t\tand l3.l_suppkey <> l1.l_suppkey\r\n\t\t\tand l3.l_receiptdate > l3.l_commitdate\r\n\t)\r\n\tand s_nationkey = n_nationkey\r\n\tand n_name = 'SAUDI ARABIA'\r\ngroup by\r\n\ts_name\r\norder by\r\n\tnumwait desc,\r\n\ts_name\r\nLIMIT 100;",
+      "random_seed": 2288183059,
+      "id": 16,
+      "query_id": 21
+    },
+    {
+      "sql": "select\r\n\tsum(l_extendedprice * l_discount) as revenue\r\nfrom\r\n\tlineitem\r\nwhere\r\n\tl_shipdate >= date '1997-01-01'\r\n\tand l_shipdate < date '1997-01-01' + interval '1' year\r\n\tand l_discount between 0.05 - 0.01 and 0.05 + 0.01\r\n\tand l_quantity < 25\r\n;",
+      "random_seed": 2288183059,
+      "id": 17,
+      "query_id": 6
+    },
+    {
+      "sql": "select\r\n\tps_partkey,\r\n\tsum(ps_supplycost * ps_availqty) as value\r\nfrom\r\n\tpartsupp,\r\n\tsupplier,\r\n\tnation\r\nwhere\r\n\tps_suppkey = s_suppkey\r\n\tand s_nationkey = n_nationkey\r\n\tand n_name = 'CANADA'\r\ngroup by\r\n\tps_partkey having\r\n\t\tsum(ps_supplycost * ps_availqty) > (\r\n\t\t\tselect\r\n\t\t\t\tsum(ps_supplycost * ps_availqty) * 0.0000100000\r\n\t\t\tfrom\r\n\t\t\t\tpartsupp,\r\n\t\t\t\tsupplier,\r\n\t\t\t\tnation\r\n\t\t\twhere\r\n\t\t\t\tps_suppkey = s_suppkey\r\n\t\t\t\tand s_nationkey = n_nationkey\r\n\t\t\t\tand n_name = 'CANADA'\r\n\t\t)\r\norder by\r\n\tvalue desc\r\n;",
+      "random_seed": 2288183059,
+      "id": 18,
+      "query_id": 11
+    },
+    {
+      "sql": "select\r\n\tc_custkey,\r\n\tc_name,\r\n\tsum(l_extendedprice * (1 - l_discount)) as revenue,\r\n\tc_acctbal,\r\n\tn_name,\r\n\tc_address,\r\n\tc_phone,\r\n\tc_comment\r\nfrom\r\n\tcustomer,\r\n\torders,\r\n\tlineitem,\r\n\tnation\r\nwhere\r\n\tc_custkey = o_custkey\r\n\tand l_orderkey = o_orderkey\r\n\tand o_orderdate >= date '1994-09-01'\r\n\tand o_orderdate < date '1994-09-01' + interval '3' month\r\n\tand l_returnflag = 'R'\r\n\tand c_nationkey = n_nationkey\r\ngroup by\r\n\tc_custkey,\r\n\tc_name,\r\n\tc_acctbal,\r\n\tc_phone,\r\n\tn_name,\r\n\tc_address,\r\n\tc_comment\r\norder by\r\n\trevenue desc\r\nLIMIT 20;",
+      "random_seed": 2288183059,
+      "id": 19,
+      "query_id": 10
+    },
+    {
+      "sql": "select\r\n\t100.00 * sum(case\r\n\t\twhen p_type like 'PROMO%'\r\n\t\t\tthen l_extendedprice * (1 - l_discount)\r\n\t\telse 0\r\n\tend) / sum(l_extendedprice * (1 - l_discount)) as promo_revenue\r\nfrom\r\n\tlineitem,\r\n\tpart\r\nwhere\r\n\tl_partkey = p_partkey\r\n\tand l_shipdate >= date '1996-01-01'\r\n\tand l_shipdate < date '1996-01-01' + interval '1' month\r\n;",
+      "random_seed": 2288183059,
+      "id": 20,
+      "query_id": 14
+    },
+    {
+      "sql": "select\r\n\tl_shipmode,\r\n\tsum(case\r\n\t\twhen o_orderpriority = '1-URGENT'\r\n\t\t\tor o_orderpriority = '2-HIGH'\r\n\t\t\tthen 1\r\n\t\telse 0\r\n\tend) as high_line_count,\r\n\tsum(case\r\n\t\twhen o_orderpriority <> '1-URGENT'\r\n\t\t\tand o_orderpriority <> '2-HIGH'\r\n\t\t\tthen 1\r\n\t\telse 0\r\n\tend) as low_line_count\r\nfrom\r\n\torders,\r\n\tlineitem\r\nwhere\r\n\to_orderkey = l_orderkey\r\n\tand l_shipmode in ('MAIL', 'FOB')\r\n\tand l_commitdate < l_receiptdate\r\n\tand l_shipdate < l_commitdate\r\n\tand l_receiptdate >= date '1996-01-01'\r\n\tand l_receiptdate < date '1996-01-01' + interval '1' year\r\ngroup by\r\n\tl_shipmode\r\norder by\r\n\tl_shipmode\r\n;",
+      "random_seed": 2288183059,
+      "id": 21,
+      "query_id": 12
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[package]
+name = "data_collector"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.4", features=["derive"] }
+serde = { workspace=true }
+serde_json = { workspace=true }
+csv = { workspace=true }
+tracing = {workspace=true}
+tracing-subscriber = {workspace=true}
+tracing-appender = {workspace=true}
+tonic = {workspace=true}
+
+ballista = { path = "../ballista/client" }
+ballista-core = { path = "../ballista/core" }
+ballista-executor = { path = "../ballista/executor"  }
+ballista-scheduler = { path = "../ballista/scheduler" }
+
+datafusion = { workspace = true }
+datafusion-cli = { workspace = true }
+datafusion-proto = { workspace = true }
+datafusion-proto-common = { workspace = true }
+tokio = {workspace=true}
+futures = { workspace = true }
+chrono = {version = "0.4" }

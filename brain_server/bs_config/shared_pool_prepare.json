@@ -1,0 +1,43 @@
+{
+    "C8I_30": {
+        "ecs.c8i.large": 30
+    },
+    "C8I_60": {
+        "ecs.c8i.large": 60
+    },
+    "C8IX_60": {
+        "ecs.c8i.xlarge": 60
+    },
+    "G8I_30": {
+        "ecs.g8i.large": 30
+    },
+    "G8I_60": { 
+        "ecs.g8i.large": 60
+    },
+    "R8I_30": {
+        "ecs.r8i.large": 30
+    },
+    "R8I_60": {
+        "ecs.r8i.large": 60
+    },
+    "ALL_30": {
+        "ecs.c8i.large": 30,
+        "ecs.g8i.large": 30,
+        "ecs.r8i.large": 30
+    },
+    "ALL_V1": {
+        "ecs.c8i.large": 40,
+        "ecs.g8i.large": 25,
+        "ecs.r8i.large": 25
+    },
+    "ALL_V2": {
+        "ecs.c8i.large": 40,
+        "ecs.g8i.large": 40,
+        "ecs.r8i.large": 10
+    },
+    "ALL_V3": {
+        "ecs.c8i.large": 24,
+        "ecs.g8i.large": 50,
+        "ecs.r8i.large": 24
+    }
+}

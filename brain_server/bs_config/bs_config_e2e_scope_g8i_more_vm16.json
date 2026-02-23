@@ -1,0 +1,15 @@
+{
+    "enable_mock_recommend": false,
+    "enable_mock_predict": false,
+    "enable_buy_instance": true,
+    "enable_resource_monitor": false,
+    "enable_new_resource_plan": false,
+    "moo_solver": "udao",
+    "allow_vm_types": ["ecs.g8i.large"],
+    "enable_scope_policy": true,
+    "logs_dir": "../logs",
+    "run_data_dir": "../run_data/scope_g8i_more_vm16",
+    "model_dir": "./predict_model/models",
+    "executor_mode": "release",
+    "max_vm_count": 16
+}

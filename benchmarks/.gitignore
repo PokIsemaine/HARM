@@ -1,0 +1,8 @@
+data
+data1G
+data10G
+data100G
+clickbench_data/*.parquet
+tpch_data/*/*.parquet
+tpcds_data
+tpcds_data_parquet

@@ -1,0 +1,79 @@
+[tool.poetry]
+name = "brain_server"
+version = "0.1.0"
+description = ""
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+packages = [
+    { include = "brain_server", from = "src" },
+    { include = "aliyun_sdk_api", from = "src" }
+]
+
+[[tool.poetry.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+alibabacloud-ecs20140526 = ">=6.1.0,<7.0.0"
+docker = ">=7.1.0,<8.0.0"
+pandas = ">=2.2.3,<3.0.0"
+seaborn = ">=0.13.2,<0.14.0"
+pymoo = ">=0.6.1.3,<0.7.0.0"
+pyarrow = ">=19.0.1,<20.0.0"
+tqdm = ">=4.67.1,<5.0.0"
+duckdb = ">=1.2.2,<2.0.0"
+psutil = ">=7.0.0,<8.0.0"
+grpcio = ">=1.60.0,<1.62.0"
+grpcio-tools = ">=1.60.0,<1.62.0"
+cython = ">=3.0.12,<4.0.0"
+fabric = ">=3.2.2,<4.0.0"
+alibabacloud-credentials = ">=1.0.2,<2.0.0"
+heapdict = ">=1.0.1,<2.0.0"
+loguru = ">=0.7.3,<0.8.0"
+ruff = ">=0.11.10,<0.12.0"
+xgboost = ">=3.0.1,<4.0.0"
+scikit-learn = "==1.5.2"
+onnx = "==1.17.0"
+onnxmltools = ">=1.13.0,<2.0.0"
+onnxruntime = ">=1.22.0,<2.0.0"
+mypy = ">=1.5.1,<2.0.0"
+pandas-stubs = ">=2.0.2.230605,<3.0.0.0"
+types-protobuf = ">=3.19.6,<4.24.0"
+pytest = ">=8.3.5,<9.0.0"
+gensim = ">=4.3.2,<5.0.0"
+tokenizers = ">=0.21.1,<0.22.0"
+tpchgen-cli = ">=1.1.1,<2.0.0"
+alibabacloud-vpc20160428 = ">=6.11.5,<7.0.0"
+pytest-asyncio = ">=1.0.0,<2.0.0"
+click = ">=8.2.1,<9.0.0"
+alibabacloud-oss-v2 = ">=1.1.1,<2.0.0"
+optuna = "^4.4.0"
+fastapi = "^0.116.1"
+protobuf = ">=3.19.6,<4.24"
+torch = { version = ">=2.0.1,<3.0.0", source = "pytorch" }
+udao = "^1.0.5"
+asyncssh = "^2.21.1"
+prettytable = "^3.17.0"
+
+[tool.ruff]
+src = ["src"]
+extend-exclude = ["brain_server_pb2_grpc.py", "brain_server_pb2.py"]
+show-fixes = true
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.mypy]
+disable_error_code = ["import-untyped"]
+
+[tool.pytest.ini_options]
+markers = [
+  "optional: marks tests as optional, only run when --run-optional is specified"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

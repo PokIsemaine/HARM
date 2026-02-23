@@ -1,0 +1,16 @@
+{
+    "enable_mock_recommend": false,
+    "enable_mock_predict": false,
+    "enable_buy_instance": true,
+    "enable_resource_monitor": true,
+    "stage_level_recommendation": true,
+    "enable_new_resource_plan": true,
+    "enable_shared_pool_check_cond": false,
+    "moo_solver": "udao",
+    "enable_shared_pool_prepare": true,
+    "allow_vm_types": ["ecs.r8i.large", "ecs.c8i.large", "ecs.g8i.large"],
+    "logs_dir": "../logs",
+    "run_data_dir": "../run_data/maxcompute_prewarm30",
+    "model_dir": "./predict_model/models",
+    "executor_mode": "release"
+}

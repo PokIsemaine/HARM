@@ -1,0 +1,61 @@
+syntax = "proto3";
+package submit_context;
+
+enum SubmitModePB {
+  PREPARE_MODE = 0; // 准备模式
+  COLLECT_MODE = 1; // 收集模式
+  EXECUTE_MODE = 2; // 执行模式
+}
+
+enum BenchmarkTypePB {
+  TPCH = 0; // TPC-DS 基准测试
+  TPCDS = 1; // TPC-H 基准测试
+  CK = 2; // ClickHouse 基准测试
+}
+
+message BenchmarkContextPB {
+  BenchmarkTypePB benchmark_type = 1; // 基准测试类型
+  string benchmark_name = 2; // 基准测试名称
+  uint64 sf = 3; // 基准测试规模因子
+  uint64 partition_count = 4; // 分区数量
+}
+
+message QueryContextPB {
+  uint64 id = 1; // 查询在 json 文件中的序号
+  uint64 query_id = 2; // 查询 ID 在 benchmark 中的序号
+  string query_name = 3; // 查询名称
+  string sql = 4; // 查询 SQL
+}
+
+// 自定义资源配置
+message CustomResourceConfigPB {
+  uint64 stage_id = 1; // 阶段 ID
+  string vm_type_name = 2; // 虚拟机类型名称
+  uint64 stage_vm_count = 3; // 阶段虚拟机数量
+}
+
+message CustomResourceConfigsPB {
+  repeated CustomResourceConfigPB configs = 1;
+}
+
+message ResourceContextPB {
+  string vm_type_name = 1; // 虚拟机类型名称
+  uint64 stage_vm_count = 2; // 阶段虚拟机数量
+}
+
+message ConstraintsContextPB {
+  optional double expect_min_runtime = 1; // 期望最小运行时间
+  optional double expect_max_runtime = 2; // 期望最大运行时间
+  optional double expect_min_cost = 3; // 期望最小成本
+  optional double expect_max_cost = 4; // 期望最大成本
+}
+
+message SubmitContextPB {
+  SubmitModePB submit_mode = 1; // 提交模式
+  optional BenchmarkContextPB benchmark_context = 2; // 基准测试上下文
+  optional QueryContextPB query_context = 3; // 查询上下文
+  optional ResourceContextPB resource_context = 4; // 资源上下文
+  optional CustomResourceConfigsPB custom_resource_configs = 5; // 自定义资源配置
+  string submit_timestamp = 6; // 提交时间戳
+  optional ConstraintsContextPB constraints_context = 7; // 约束上下文
+}

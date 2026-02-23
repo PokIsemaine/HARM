@@ -1,0 +1,15 @@
+{
+    "enable_mock_recommend": false,
+    "enable_mock_predict": false,
+    "enable_buy_instance": true,
+    "enable_resource_monitor": true,
+    "enable_new_resource_plan": false,
+    "moo_solver": "udao",
+    "allow_vm_types": ["ecs.c8i.xlarge"],
+    "enable_scope_policy": true,
+    "enable_shared_pool_prepare": true,
+    "logs_dir": "../logs",
+    "run_data_dir": "../run_data/scope_c8ix_prewarm60",
+    "model_dir": "./predict_model/models",
+    "executor_mode": "release"
+}
