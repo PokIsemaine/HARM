@@ -1,4 +1,4 @@
-````markdown
+
 # Serverless Ballista
 
 This repository provides the implementation and artifact for our paper. It describes how to build a reproducible Alibaba Cloud ECS image for the scheduler node, and how to launch the three runtime components (scheduler, brain_server, client).
@@ -52,8 +52,7 @@ Create a RAM user and attach the following policy, then create an **AccessKey ID
     }
   ]
 }
-````
-
+```
 ---
 
 ## 3. Build a Scheduler Image
@@ -180,9 +179,4 @@ RUST_LOG=info ./target/release/demo \
 ├── benchmarks/                   # benchmark queries / workloads (e.g., TPCH)
 ├── target/                       # Rust build artifacts (after cargo build)
 └── scheduler.log                 # scheduler stdout redirect (after launch)
-```
-
----
-
-```
 ```
